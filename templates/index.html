@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuva Nex | AI Tourism Voice Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">YN</span>
+        <span>YUVA <b>NEX</b><small>AI TOURISM VOICE ASSISTANT</small></span>
+      </a>
+      <div class="topbar-controls">
+        <div id="engineBadge" class="engine-badge" title="Active AI and voice engines">
+          <span class="dot"></span>
+          <span id="engineBadgeText">Connecting…</span>
+        </div>
+        <div class="language">
+          <label for="language">Language</label>
+          <select id="language" aria-label="Conversation language">
+            <option value="auto">Auto detect</option>
+            <option value="en">English (IN)</option>
+            <option value="te">తెలుగు (TE)</option>
+            <option value="hi">हिन्दी (HI)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR MULTILINGUAL INDIA TRAVEL COMPANION</p>
+        <h1>Explore India.<br><span>Find your next step.</span></h1>
+        <p class="subhead">
+          Explore Andhra Pradesh and Telangana, get career guidance, and discover India's
+          cultural heritage. Chat or speak in English, తెలుగు, or हिन्दी.
+        </p>
+        <div class="hero-tags">
+          <span>🎙 Multilingual voice</span>
+          <span>✦ Andhra Pradesh · Telangana</span>
+          <span>⌖ Tourism · Careers · Heritage</span>
+        </div>
+      </div>
+
+      <button id="voiceOrb" class="orb-wrap" type="button" data-state="idle" aria-label="Tap to speak with Yuva Nex">
+        <canvas id="orbCanvas" width="240" height="240" aria-hidden="true"></canvas>
+        <span class="orbit orbit-a" aria-hidden="true"></span>
+        <span class="orbit orbit-b" aria-hidden="true"></span>
+        <span class="orb" aria-hidden="true">
+          <span class="orb-icon" id="orbIcon">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </span>
+        </span>
+        <span class="orb-caption" id="orbCaption">TAP TO SPEAK</span>
+      </button>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar" aria-label="Yuva Nex navigation and voice settings">
+        <p class="side-label">EXPLORE</p>
+        <nav class="topic-nav" aria-label="Assistant topics">
+          <button class="topic active" data-prompt="Suggest a few Andhra Pradesh tourism destinations and what makes each worth visiting" data-prompt-te="ఆంధ్రప్రదేశ్‌లో సందర్శించదగిన పర్యాటక ప్రదేశాలు మరియు వాటి ప్రత్యేకతలను చెప్పండి" data-prompt-hi="आंध्र प्रदेश के कुछ पर्यटन स्थलों और उनकी खासियतों के बारे में बताइए">
+            <span>⌁</span>
+            <span><b>Tourism information</b><small>Destinations &amp; travel ideas</small></span>
+          </button>
+          <button class="topic" data-prompt="Help me explore tourism career opportunities, skills, and internships in India" data-prompt-te="భారతదేశంలో పర్యాటక రంగ ఉద్యోగాలు, నైపుణ్యాలు మరియు ఇంటర్న్‌షిప్‌ల గురించి చెప్పండి" data-prompt-hi="भारत में पर्यटन क्षेत्र के करियर, कौशल और इंटर्नशिप के अवसर बताइए">
+            <span>↗</span>
+            <span><b>Tourism careers</b><small>Jobs, skills &amp; internships</small></span>
+          </button>
+          <button class="topic" data-prompt="Introduce me to India's cultural heritage, arts, crafts, and traditions" data-prompt-te="భారతదేశ సాంస్కృతిక వారసత్వం, కళలు మరియు సంప్రదాయాల గురించి పరిచయం చేయండి" data-prompt-hi="भारत की सांस्कृतिक विरासत, कला और परंपराओं के बारे में बताइए">
+            <span>✺</span>
+            <span><b>Indian cultural heritage</b><small>Arts, crafts &amp; traditions</small></span>
+          </button>
+          <button class="topic" data-prompt="Suggest historic and cultural places to explore in Telangana" data-prompt-te="తెలంగాణలో సందర్శించదగిన చారిత్రక మరియు సాంస్కృతిక ప్రదేశాలను సూచించండి" data-prompt-hi="तेलंगाना में घूमने के लिए ऐतिहासिक और सांस्कृतिक स्थान सुझाइए">
+            <span>⌖</span>
+            <span><b>Telangana tourism</b><small>Heritage, cities &amp; places</small></span>
+          </button>
+          <a class="topic voice-topic" href="#voiceSettings">
+            <span>◉</span>
+            <span><b>Multilingual voice</b><small>Language &amp; speech controls</small></span>
+          </a>
+        </nav>
+
+        <div class="voice-settings" id="voiceSettings">
+          <p class="side-label">VOICE SETTINGS</p>
+
+          <label class="setting-row">
+            <span>Auto-speak replies</span>
+            <input id="autoSpeak" type="checkbox" checked>
+          </label>
+
+          <div class="setting-group">
+            <span class="setting-label">Mic input language</span>
+            <div class="segmented" role="group" aria-label="Microphone language">
+              <button type="button" class="seg-btn active" data-mic-lang="en-IN">EN</button>
+              <button type="button" class="seg-btn" data-mic-lang="te-IN">తెలుగు</button>
+              <button type="button" class="seg-btn" data-mic-lang="hi-IN">हिन्दी</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <span class="setting-label">Voice persona</span>
+            <div class="segmented" role="group" aria-label="Voice gender">
+              <button type="button" class="seg-btn active" data-voice-gender="female">Female</button>
+              <button type="button" class="seg-btn" data-voice-gender="male">Male</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label" for="speechRate">Speech speed <b id="rateValue">1.0×</b></label>
+            <input id="speechRate" type="range" min="0.8" max="1.3" step="0.05" value="1.0">
+          </div>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-heading">
+          <div class="agent-meta">
+            <span id="statusDot" class="status-dot idle"></span>
+            <div>
+              <b>Yuva Nex · Travel &amp; Heritage Assistant</b>
+              <small id="statusText">Ready · Tap the mic or orb to speak</small>
+            </div>
+          </div>
+          <div class="heading-actions">
+            <button id="callModeBtn" class="call-btn" type="button" aria-pressed="false" title="Toggle hands-free continuous voice conversation">
+              <span class="call-dot"></span>
+              <span id="callModeLabel">Hands-Free Call</span>
+            </button>
+            <button id="clearBtn" class="clear-btn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="message assistant">
+            <div class="avatar">YN</div>
+            <div class="bubble">
+              <div class="bubble-content">
+                <b>Namaskaram! Welcome to Yuva Nex.</b>
+                <p>Ask about destinations, tourism careers, or heritage. Choose a language and use the microphone for a voice conversation.</p>
+                <p class="telugu">నమస్కారం! మైక్ నొక్కి మీకు కావలసిన సమాచారాన్ని తెలుగు లేదా ఇంగ్లీష్‌లో అడగండి.</p>
+              </div>
+              <div class="bubble-footer">
+                <button class="speak-btn" type="button" data-speak-text="Namaskaram! Welcome to Yuva Nex. Ask about tourism, careers, and cultural heritage in English, Telugu, or Hindi." data-speak-lang="en" title="Play greeting">
+                  <span>🔊</span> Listen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="voiceBanner" class="voice-banner hidden" role="status" aria-live="polite">
+          <div class="eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="voice-banner-text">
+            <b id="voiceBannerLabel">Listening…</b>
+            <span id="interimText">Speak in English, తెలుగు, or हिन्दी</span>
+          </div>
+          <button id="interruptBtn" class="interrupt-btn" type="button">Stop</button>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <button id="micBtn" class="mic-btn" type="button" aria-label="Start voice input" title="Tap to speak (or press Space)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </button>
+          <input id="messageInput" autocomplete="off" placeholder="Ask about travel, careers, or heritage…" aria-label="Your message">
+          <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message">➤</button>
+        </form>
+
+        <p class="disclaimer">
+          Press <kbd>Space</kbd> outside input to talk · Prototype info only — verify jobs, timings &amp; deadlines on official sites.
+        </p>
+      </section>
+    </section>
+
+    <footer>YUVA NEX <span>·</span> TOURISM, CAREERS &amp; HERITAGE ACROSS INDIA</footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
